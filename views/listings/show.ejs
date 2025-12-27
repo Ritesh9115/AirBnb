@@ -1,0 +1,235 @@
+<% layout("/layouts/boilerplate") %>
+
+    <body>
+        <div class="row">
+            <div class="col-8 offset-2">
+
+
+                <h2>
+                    <%= list.title %>
+                </h2><br>
+            </div>
+            <div class="cardd col-6 offset-2">
+                <img src="<%=list.image.url%>" class="card-img-top show-img" alt="Listing_Image">
+                <div class="card-body">
+                    <p class="card-text"><br>
+                        <b>Owned by <i>
+                                <%= list.owner.username %>
+                            </i></b>
+                    <div style="display: flex; align-items: flex-start;">
+                        <b style="min-width: 60px;">About:</b>
+                        <%= list.description %>
+                    </div><br>
+                    <b>Amount to be Paid: </b> &#8377; <%= list.price.toLocaleString("en-IN") %> /Night <br><br>
+                        <b>Address: </b>
+                        <%= list.location %>, <%= list.country %> <br>
+                                </p>
+                </div>
+                <br>
+                <% if(currUser && currUser._id.equals(list.owner._id)){%>
+                    <div class="button">
+                        <br>
+                        <a href="/listing/<%=list._id%>/edit" class="btn btn-dark " style="margin-right: 4px;">Edit this
+                            Listing</a><br>
+                        <form action="/listing/<%= list._id %>/?_method=DELETE" method="post">
+                            <button class="btn btn-dark " style="margin-left: 4px;">Delete Listing</button>
+                        </form>
+                    </div>
+                    <% } %>
+                        <button class="btn btn-success mb-3">Reserve Home</button><br><br>
+
+                        <h3>Location: </h3>
+                        <div id="map" style="height: 25rem;">
+                        </div><br>
+                        <% if(!currUser){ %>
+                            <hr>
+                            <!-- <h4 class="mt-2 mb-2">All reviews</h4> -->
+                            <a href="/login?returnTo=<%= encodeURIComponent('/listing/' + list._id) %>"
+                                class="btn btn-dark mb-3">
+                                Add Review
+                            </a>
+                            <% } %>
+                                <% if(currUser){ %>
+                                    <hr>
+                                    <div class="review">
+                                        <h4>Give a Review</h4>
+                                        <form action="/listing/<%=list._id%>/review" method="Post"
+                                            class="needs-validation" novalidate>
+                                            <!-- <div class="mt-3">
+                                        <label for="rating" class="form-label">Rating</label>
+                                        <input type="range" id="rating" name="review[rating]" min="1" max="5"
+                                            class="form-control">
+                                    </div> -->
+                                            <div class="mt-3">
+                                                <fieldset class="starability-slot">
+                                                    <legend>Rating:</legend>
+                                                    <input type="radio" id="no-rate" class="input-no-rate"
+                                                        name="review[rating]" value="1" checked
+                                                        aria-label="No rating." />
+                                                    <input type="radio" id="first-rate1" name="review[rating]"
+                                                        value="1" />
+                                                    <label for="first-rate1" title="Terrible">1 star</label>
+                                                    <input type="radio" id="first-rate2" name="review[rating]"
+                                                        value="2" />
+                                                    <label for="first-rate2" title="Not good">2 stars</label>
+                                                    <input type="radio" id="first-rate3" name="review[rating]"
+                                                        value="3" />
+                                                    <label for="first-rate3" title="Average">3 stars</label>
+                                                    <input type="radio" id="first-rate4" name="review[rating]"
+                                                        value="4" />
+                                                    <label for="first-rate4" title="Very good">4 stars</label>
+                                                    <input type="radio" id="first-rate5" name="review[rating]"
+                                                        value="5" />
+                                                    <label for="first-rate5" title="Amazing">5 stars</label>
+                                                </fieldset>
+                                            </div>
+                                            <div class="mt-3">
+                                                <label for="comment" class="form-label">Comments</label>
+                                                <textarea name="review[comment]" id="comment" class="form-control"
+                                                    rows="5" required></textarea>
+                                                <div class="valid-feedback">Comments Looks good!</div>
+                                                <div class="invalid-feedback">Please add some Comments..</div>
+                                            </div>
+                                            <br>
+                                            <button class="btn btn-dark mb-3">Add Review</button>
+                                        </form>
+                                        <% } %>
+                                            <% if(list.review.length> 0 ){ %>
+
+                                                <hr>
+                                                <h4>All reviews</h4>
+                                                <div class="row">
+                                                    <% for(review of list.review) {%>
+                                                        <div class="card col-5 mb-3 ms-3">
+                                                            <div class="card-body">
+                                                                <h5 class="card-title mt-2">@<%=review.author.username%>
+                                                                </h5>
+                                                                <p class="card-text mb-1">
+                                                                <p class="starability-result"
+                                                                    data-rating="<%= review.rating %>">
+                                                                    Rated: <%= review.rating %> stars
+                                                                </p>
+                                                                </p>
+                                                                <p class="card-text mb-3">
+                                                                    <%= review.comment%>
+                                                                </p>
+                                                            </div>
+                                                            <% if(currUser){ %>
+                                                                <% if(currUser && review.author && currUser._id.equals(review.author._id)){ %>
+                                                                <div class="d-flex gap-2">
+                                                                    <form
+                                                                        action="/listing/<%=list._id%>/review/<%=review._id%>?_method=DELETE"
+                                                                        method="POST">
+                                                                        <button class="mt-2 mb-1 btn-sm">Delete</button>
+                                                                    </form>
+                                                                    <!-- Edit button -->
+                                                                    <button class="mt-2 mb-1 btn-sm edit-btn"
+                                                                        data-id="<%=review._id%>">Edit me</button>
+
+                                                                    <!-- Hidden edit form -->
+                                                                    <form
+                                                                        action="/listing/<%=list._id%>/review/<%=review._id%>?_method=PUT"
+                                                                        method="POST" class="edit-form"
+                                                                        style="display: none; margin-top:10px;">
+                                                                        <div>
+                                                                            <fieldset class="starability-coinFlip">
+                                                                                <legend>Rating:</legend>
+
+                                                                                <input type="radio"
+                                                                                    id="rate1-<%=review._id%>"
+                                                                                    name="review[rating]" value="1"
+                                                                                    <%=review.rating==1 ? "checked" : ""
+                                                                                    %> />
+                                                                                <label for="rate1-<%=review._id%>"
+                                                                                    title="Terrible">1 star</label>
+
+                                                                                <input type="radio"
+                                                                                    id="rate2-<%=review._id%>"
+                                                                                    name="review[rating]" value="2"
+                                                                                    <%=review.rating==2 ? "checked" : ""
+                                                                                    %> />
+                                                                                <label for="rate2-<%=review._id%>"
+                                                                                    title="Not good">2 stars</label>
+
+                                                                                <input type="radio"
+                                                                                    id="rate3-<%=review._id%>"
+                                                                                    name="review[rating]" value="3"
+                                                                                    <%=review.rating==3 ? "checked" : ""
+                                                                                    %> />
+                                                                                <label for="rate3-<%=review._id%>"
+                                                                                    title="Average">3
+                                                                                    stars</label>
+
+                                                                                <input type="radio"
+                                                                                    id="rate4-<%=review._id%>"
+                                                                                    name="review[rating]" value="4"
+                                                                                    <%=review.rating==4 ? "checked" : ""
+                                                                                    %> />
+                                                                                <label for="rate4-<%=review._id%>"
+                                                                                    title="Very good">4 stars</label>
+
+                                                                                <input type="radio"
+                                                                                    id="rate5-<%=review._id%>"
+                                                                                    name="review[rating]" value="5"
+                                                                                    <%=review.rating==5 ? "checked" : ""
+                                                                                    %> />
+                                                                                <label for="rate5-<%=review._id%>"
+                                                                                    title="Amazing">5
+                                                                                    stars</label>
+                                                                            </fieldset>
+                                                                        </div>
+
+                                                                        <div>
+                                                                            <label
+                                                                                for="comment-<%=review._id%>">Comment</label>
+                                                                            <textarea id="comment-<%=review._id%>"
+                                                                                name="review[comment]"
+                                                                                rows="3"><%=review.comment%></textarea>
+                                                                        </div>
+
+                                                                        <button type="submit"
+                                                                            class="btn-sm btn-success">Edit</button>
+                                                                    </form>
+
+                                                                </div>
+                                                                <% } %>
+                                                                <% } %>
+                                                        </div>
+                                                        <% } %>
+                                                </div>
+                                                <% } %>
+                                    </div>
+            </div>
+        </div>
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+        <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
+
+        <script>
+            const listingLat = "<%= list.geometry.coordinates[1] %>";
+            const listingLng = "<%= list.geometry.coordinates[0] %>";
+
+            const map = L.map('map').setView([listingLng, listingLat], 13);
+            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+            }).addTo(map);
+
+            L.marker([listingLat, listingLng]).addTo(map)
+                .bindPopup('<%= list.title %>')
+                .openPopup();
+        </script>
+
+        <script>
+            document.querySelectorAll(".edit-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    let parent = btn.closest(".card");
+                    let form = parent.querySelector(".edit-form");
+
+                    if (form.style.display === "none") {
+                        form.style.display = "block";  // show form
+                        btn.style.display = "none";    // hide edit button
+                    }
+                });
+            });
+        </script>
+    </body>

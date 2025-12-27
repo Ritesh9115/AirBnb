@@ -1,0 +1,177 @@
+<% layout("/layouts/boilerplate") %>
+    <style>
+        #filters {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .filter {
+            text-align: center;
+            margin-right: 2rem;
+            opacity: 0.7;
+        }
+
+        .filter:hover {
+            opacity: 1;
+            cursor: pointer;
+        }
+
+        .filter p {
+            font-size: 0.8rem;
+        }
+        .filters a{
+            text-decoration: none;
+            color: black;
+        }
+        .filters a:hover{
+            color: red;
+        }
+            .search {
+        display: flex;          /* ek line me lane ke liye */
+        align-items: center;    /* vertical align center */
+        gap: 0.5rem;            /* thoda space input aur button ke beech */
+    }
+
+    .search input {
+        flex: 1;    
+        border-radius: 2rem; /* input puri width le le */
+    }
+
+    .search button {
+        padding: 0.5rem 1rem;   /* button ko thoda style */
+        border: none;
+        background: #ff385c;    /* Airbnb style red */
+        color: white;
+        border-radius: 1.5rem;
+        cursor: pointer;
+        border-radius: 2rem;
+        cursor: pointer;
+    }
+
+    .search button:hover {
+        background: #e60048;    /* hover effect */
+    }
+    </style>
+
+    <body>
+        <form action="/listing" method="get">
+            <div class="search mb-4 mt-2">
+                <input class="form-control form-control-lg" type="text" placeholder="Search Locations" name="location || country">
+            <button><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+        </form>
+        <div class="filters" id="filters">
+            <a href="/listing?category=Trending">
+                <div class="filter">
+                    <div><i class="fa-solid fa-fire"></i></div>
+                    <p>Trending</p>
+                </div>
+            </a>
+            <a href="/listing?category=Rooms">
+                <div class="filter">
+                    <div><i class="fa-solid fa-bed"></i></div>
+                    <p>Rooms</p>
+                </div>
+            </a>
+            <a href="/listing?category=Iconic Cities">
+                <div class="filter">
+                    <div><i class="fa-solid fa-mountain-city"></i></div>
+                    <p>Iconic Cities</p>
+                </div>
+            </a>
+            <a href="/listing?category=Mountain">
+                <div class="filter">
+                    <div><i class="fa-solid fa-mountain"></i></div>
+                    <p>Mountain</p>
+                </div>
+            </a>
+            <a href="/listing?category=Castle">
+                <div class="filter">
+                    <div><i class="fa-solid fa-chess-rook"></i></div>
+                    <p>Castle</p>
+                </div>
+            </a>
+            <a href="/listing?category=Amazing Pools">
+                <div class="filter">
+                    <div><i class="fa-solid fa-person-swimming"></i></div>
+                    <p>Amazing Pools</p>
+                </div>
+            </a>
+            <a href="/listing?category=Farms">
+                <div class="filter">
+                    <div><i class="fa-solid fa-cow"></i></div>
+                    <p>Farms</p>
+                </div>
+            </a>
+            <a href="/listing?category=Camping">
+                <div class="filter">
+                    <div><i class="fa-solid fa-campground"></i></div>
+                    <p>Camping</p>
+                </div>
+            </a>
+            <a href="/listing?category=Forest">
+                <div class="filter">
+                    <div><i class="fa-solid fa-tree"></i></div>
+                    <p>Forest</p>
+                </div>
+            </a>
+            <a href="/listing?category=Arctic">
+                <div class="filter">
+                    <div><i class="fa-solid fa-snowflake"></i></div>
+                    <p>Arctic</p>
+                </div>
+            </a>
+            <a href="/listing?category=Beach">
+                <div class="filter">
+                    <div><i class="fa-solid fa-umbrella-beach"></i></div>
+                    <p>Beach</p>
+                </div>
+            </a>
+            <a href="/listing?category=Luxury">
+                <div class="filter">
+                    <div><i class="fa-solid fa-gem"></i></div>
+                    <p>Luxury</p>
+                </div>
+            </a>
+            <a href="/listing?category=Adventure">
+                <div class="filter">
+                    <div><i class="fa-solid fa-hiking"></i></div>
+                    <p>Adventure</p>
+                </div>
+            </a>
+            <a href="/listing?category=Heritage">
+                <div class="filter">
+                    <div><i class="fa-solid fa-landmark"></i></div>
+                    <p>Heritage</p>
+                </div>
+            </a>
+            <a href="/listing?category=Romantic">
+                <div class="filter">
+                    <div><i class="fa-solid fa-heart"></i></div>
+                    <p>Romantic</p>
+                </div>
+            </a>
+        </div>
+
+        <!-- <h1>All listing</h1> -->
+        <!-- <form action="/listing/new" method="GET">
+        <button style="text-decoration: wavy;">New</button>
+    </form> -->
+        <div class="row row-cols-lg-3 row-cols-md-3 row-cols-sm-1 mt-3">
+            <%for(let list of alllisting){%>
+                <a href="/listing/<%=list._id%>" class="listing-Link">
+                    <div class="card col listing-card">
+                        <img src="<%= list.image.url %>" class="card-img-top" style="height: 20rem;" alt="Picture">
+                        <div class="card-img-overlay"></div>
+                        <div class="card-body">
+                            <p class="card-text"><strong>
+                                    <%=list.title%>
+                                </strong><br>
+                                &#8377; <%=list.price.toLocaleString("en-IN")%> /night
+                            </p>
+                        </div>
+                    </div>
+                </a>
+                <%}%>
+        </div>
+    </body>

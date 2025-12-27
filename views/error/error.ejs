@@ -1,0 +1,17 @@
+<% layout("/layouts/boilerplate") %>
+
+    <body>
+        <div class="row">
+            <div class="alert alert-danger" role="alert">
+                <h3>Error <%=statusCode %> : <%=message %></h3>
+            </div>
+        </div>
+        <hr>
+        <button id="prev">Go Back</button>
+        <script>
+            let btn = document.getElementById("prev");
+            btn.onclick = () => {
+                window.history.back();
+            };
+        </script>
+    </body>
